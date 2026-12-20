@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>语音工作台</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        margin: 0;
+        padding: 40px;
+      }
+
+      .container {
+        max-width: 760px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      h1 {
+        margin-top: 0;
+      }
+
+      textarea {
+        width: 100%;
+        height: 90px;
+        font-size: 16px;
+        padding: 12px;
+        box-sizing: border-box;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        resize: vertical;
+      }
+
+      button {
+        margin-top: 12px;
+        margin-right: 8px;
+        padding: 12px 18px;
+        border: none;
+        border-radius: 999px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      #sendBtn {
+        background: #111;
+        color: white;
+      }
+
+      #voiceBtn {
+        background: #1677ff;
+        color: white;
+      }
+
+      #stopBtn {
+        background: #ddd;
+        color: #111;
+      }
+
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      #status {
+        margin-top: 16px;
+        font-weight: bold;
+      }
+
+      #chat {
+        margin-top: 20px;
+        background: #f1f1f1;
+        border-radius: 12px;
+        padding: 16px;
+        min-height: 240px;
+      }
+
+      .message {
+        margin-bottom: 12px;
+        padding: 12px;
+        border-radius: 10px;
+        line-height: 1.6;
+        white-space: pre-wrap;
+      }
+
+      .user {
+        background: #e8f2ff;
+      }
+
+      .assistant {
+        background: #ffffff;
+      }
+
+      .hint {
+        color: #666;
+        line-height: 1.6;
+      }
+
+      .audio-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .audio-row select {
+        max-width: 100%;
+        padding: 7px;
+        border: 1px solid #bbb;
+        border-radius: 8px;
+      }
+      #level { width: 125px; height: 18px; }
+      @media (max-width: 580px) {
+        body { margin: 0; padding: 14px; }
+        .container { padding: 18px; }
+      }
+      body {background:#edf3ef;color:#162e2d}
+      .container {max-width:820px;box-shadow:0 8px 35px #2841360d;padding:clamp(15px,4vw,32px);border-radius:24px}
+      .hint {line-height:1.8}
+      #provider {font-weight:600;color:#176353}
+      #sendBtn {background:#166556;color:white}
+      #clear {background:#eaf0f1;color:#243c40}
+      button {margin:6px 3px;min-height:42px}
+      button:disabled {opacity:.53}
+      #input {font:16px/1.55 system-ui}
+      #voiceSelect {max-width:100%}
+      .message {overflow-wrap:anywhere}
+      @media(max-width:540px){body {padding:10px;margin:0}.audio-row {display:flex;flex-wrap:wrap}#microphone{max-width:100%}}
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>语音工作台</h1>
+
+      <p class="hint">
+        语音由本机转写，停顿三秒会结束录音。请先检查文字，再点击发送。发送时会附带最近四轮对话。
+        <br><span id="provider">正在检查本机配置…</span>
+      </p>
+
+      <textarea id="input" aria-label="文字消息" placeholder="在这里输入内容，或者点击开始说话"></textarea>
+
+      <div class="audio-row">
+        <label for="microphone">麦克风</label>
+        <select id="microphone"><option value="">系统默认麦克风</option></select>
+        <label for="level">输入音量</label>
+        <meter id="level" min="0" max="100" value="0"></meter>
+      </div>
+
+      <button id="sendBtn" disabled>确认发送</button>
+      <button id="clear" type="button">清空对话</button>
+      <button id="voiceBtn">开始说话</button>
+      <button id="stopBtn" disabled>停止</button>
+
+      <div style="margin-top: 14px;">
+        <label for="voiceSelect">本机朗读</label>
+        <select id="voiceSelect" style="padding: 8px; border-radius: 8px;"></select>
+      </div>
+
+      <div id="status" role="status" aria-live="polite">状态：准备好了</div>
+      <a id="openInEdge" hidden>在 Microsoft Edge 中打开语音助手</a>
+
+      <div id="chat"></div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

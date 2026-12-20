@@ -1,0 +1,19 @@
+{
+  "name": "local-voice-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "dependencies": {
+    "express": "5.2.1"
+  },
+  "optionalDependencies": {
+    "sherpa-onnx-node": "2.0.3"
+  }
+}

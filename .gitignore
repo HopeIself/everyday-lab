@@ -1,0 +1,17 @@
+node_modules/
+__pycache__/
+*.log
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.wav
+*.webm
+*.mp4
+*.zip
+*.rar
+voice/models/
+sorting/vision/vendor/
+.local/
+.DS_Store

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3f3ec"><title>隔空分拣台 · 材料交互实验室</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"></head>
+<body><header class="mast"><div class="shell mast-row">
+  <div class="identity"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>材料交互实验室</div>
+  <div class="mast-meta"><span class="online-indicator"></span>本地运行<span class="rule"></span>视觉交互作品</div>
+</div></header>
+<main class="shell">
+  <section class="intro"><div><h1>隔空分拣台<span class="title-dot" aria-hidden="true">.</span></h1><p>抓取标本，观察材质，将它送入对应的托盘。</p></div>
+    <div class="mode-box" aria-label="输入模式"><button id="practice" class="mode active" aria-pressed="true"><span class="icon i-mouse"></span>练习模式</button><button id="camera" class="mode" aria-pressed="false"><span class="icon i-camera"></span>开启摄像头</button></div>
+  </section>
+  <div class="work-layout"><section class="bench" aria-label="分拣操作区">
+    <header class="bench-head"><h2><span class="focus-icon"></span>分拣工作区</h2><span id="input-label" class="input-label">鼠标 / 键盘</span></header>
+    <div id="field" class="field"><div class="sample-caption"><p class="overline">当前标本</p><strong id="sample-name">六角螺母</strong><span id="sample-number">01 / 06</span></div>
+      <div id="rest-mark" class="rest-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <button id="specimen" class="specimen" type="button" aria-label="抓取六角螺母"><img id="sample-img" src="./assets/nut.svg" alt="" draggable="false"></button>
+      <div class="trays" aria-label="材质托盘">
+        <button class="tray metal" data-bin="metal"><span class="tray-slot"></span><span class="material-symbol"><i></i></span><span class="bin-name">金属</span><span class="stored-items"></span><kbd>1</kbd></button>
+        <button class="tray wood" data-bin="wood"><span class="tray-slot"></span><span class="material-symbol"><i></i></span><span class="bin-name">木材</span><span class="stored-items"></span><kbd>2</kbd></button>
+        <button class="tray glass" data-bin="glass"><span class="tray-slot"></span><span class="material-symbol"><i></i></span><span class="bin-name">玻璃</span><span class="stored-items"></span><kbd>3</kbd></button>
+      </div><div id="cursor" class="hand-cursor" hidden></div>
+      <div id="finish" class="finish" hidden><div class="finish-symbol" aria-hidden="true">✓</div><p class="overline">本轮结束</p><h2>全部归位</h2><p id="finish-copy"></p><button id="again" class="primary">再分拣一轮 <span>↗</span></button></div>
+    </div><footer id="live-strip" class="live-strip" role="status"><span id="state-dot"></span><span id="feedback">按住标本并拖入托盘，松手投放。</span></footer>
+  </section>
+  <aside class="side"><section class="guide" aria-label="材质图鉴"><header class="side-head"><h2>材质图鉴</h2><div class="guide-nav"><button id="prev" aria-label="上一页图鉴">‹</button><span id="guide-page">1 / 3</span><button id="next" aria-label="下一页图鉴">›</button></div></header>
+      <div class="guide-main"><div class="guide-art" id="guide-art" aria-hidden="true"><div class="ruler"></div><img id="guide-img" src="./assets/gear.svg" alt=""></div><div class="guide-copy"><span id="guide-tag">METAL</span><h3 id="guide-name">金属</h3><p id="guide-desc">表面带有金属光泽，棱边会反射清晰的亮线。</p></div></div>
+    </section><section class="session"><header class="side-head"><h2>本轮进度</h2><button class="text-btn" id="reset">重新开始 <span>↻</span></button></header>
+      <div class="metrics"><div><strong id="count">0</strong><span> / 6</span></div><span id="errors">误投 0 次</span></div><div id="ticks" class="ticks" aria-label="已分拣 0 件，目标 6 件"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </section></aside></div>
+  <section id="camera-panel" class="camera-panel" hidden><div class="preview-wrap"><video id="feed" autoplay muted playsinline></video><canvas id="overlay"></canvas></div><div><h2>镜像取景</h2><p id="camera-state">等待手部入镜</p><p>食指瞄准，标本边框亮起后握拳或捏合。移动整只手拖动，看到目标托盘高亮再张开。空手横挥可翻图鉴。</p></div></section>
+  <footer class="help"><div><span class="key-icon" aria-hidden="true">⌨</span><b>键盘操作</b></div><span><kbd>空格</kbd> 抓取标本</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 投放</span><span><kbd>←</kbd> <kbd>→</kbd> 翻图鉴</span><span><kbd>Esc</kbd> 取消</span><a class="photo-demo-link" href="./tests/photo-journey.html">用样图演示手势分拣 ↗</a></footer>
+</main><script type="module" src="./app.js"></script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>游戏新工厂</title>
+<link rel="stylesheet" href="style.css">
+<header><div><small>GAME FOUNDRY　／　策划工作台</small><h1>游戏新工厂</h1><p>记录灵感，规划第一版，对比制作成本。</p></div><button class="primary" id="new">＋ 新建方案</button></header>
+<nav><input type="search" id="query" placeholder="搜索标题、类型或正文" aria-label="搜索">
+<select id="stage" aria-label="筛选进度"></select>
+<select id="sort" aria-label="排序"><option value="updated">最近编辑</option><option value="rating">评分优先</option><option value="cost">预算从低到高</option><option value="weeks">工期从短到长</option></select></nav>
+<div id="summary"></div>
+<div class="bar"><button id="load">导入文件</button><button id="save">备份全部</button><button id="compare">对比方案</button>
+<input type="file" id="files" hidden multiple accept=".md,.json,.txt"></div>
+<main></main>
+<footer>数据仅存于本浏览器。支持批量导入 Markdown 或本应用的 JSON 备份。导出文件含原文，请在分享前检查。</footer>
+<dialog><div id="sheet"></div></dialog><output role="status"></output>
+<script type="module" src="app.js"></script>
+</html>
